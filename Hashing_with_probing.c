@@ -1,25 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#define MAX 10
+#define MAX 20
 
 int Hash_table[MAX] ;
-
+void Interface() ;
 int Hash_funcn(int data);
 void Init_Hash_table();
 void Linear_probing(int data) ;
 void Print_hash_table();
-void Quadratic_probing() ;
+void Quadratic_probing(int data) ;
+void Double_hashing(int data) ;
+int Hash_funcn_2(int data)
+{
+    return 7 - (data % 7) ;
+}
 int main(int argc, char const *argv[])
 {
-    Init_Hash_table(Hash_table) ;
-    Quadratic_probing(10);
-    Quadratic_probing(20);
-    Quadratic_probing(34);
-    Quadratic_probing(40);
-    Quadratic_probing(50);
-    Quadratic_probing(60);
-    Print_hash_table() ;
+    Interface() ;
     return 0;
 }
 
@@ -27,7 +25,7 @@ int Hash_funcn(int data)
 {
     return data % MAX ;
 }
-void Init_Hash_table(int Hash_table[])
+void Init_Hash_table()
 {
     for (int i= 0 ; i<MAX ; i++)
     {
@@ -100,10 +98,88 @@ void Quadratic_probing(int element)
     }
 
 }
+void Double_hashing(int data) 
+{
+    int index = Hash_funcn(data) ;
+    bool inserted = false ;
+    if (Hash_table[index] == -1)
+    {
+        Hash_table[index] = data ;
+        inserted = true ;
+    }
+    else 
+    {
+        int h2 = Hash_funcn_2(data) ;
+        int curr_index;
+        for (int i = 0  ;  i < MAX ; i++)
+        {
+            curr_index = Hash_funcn(index + i*h2) ;
+            if (Hash_table[curr_index] == -1)
+            {
+                Hash_table[curr_index] = data ;
+                inserted = true ;
+                break;
+            }
+        }
+        index = curr_index ;
+    }
+    if (inserted)
+    {
+        printf("The element %d is inserted at the position %d succesfully \n " , data , index) ;
+    }
+    else 
+    {
+        printf("The element %d could not be inserted in the hash table \n", data) ;
+    }
+}
 void Print_hash_table()
 {
     for (int i = 0 ; i<MAX ; i++)
     {
         printf("%d ", Hash_table[i]) ;
+    }
+    printf("\n") ;
+}
+void Interface() 
+{
+    int choice = 1;
+    int data ;
+    while (choice != 6)
+    {
+        printf("What is the operation you want to perform on the hash table  \n") ;
+        printf("1 . Reinitialize the hash table \n2 . Linear probing \n3 . Quadratic probing \n4 . Double Hashing \n5 . Print the table\n6 . Exit \nGive your input here :") ;
+        scanf("%d" , &choice) ;
+        switch (choice)
+        {
+        case 1:
+            Init_Hash_table() ;
+            break;
+        case 2 :
+            printf("The data you want to insert :") ;
+            scanf("%d" , &data) ;
+            printf("\n") ;
+            Linear_probing(data) ;
+            break;
+
+        case 3 :
+            printf("The data you want to insert  :") ;
+            scanf("%d" , &data) ;
+            printf("\n") ;
+
+            Quadratic_probing(data) ;
+            break;
+        case 4 :
+            printf("The data you want to insert :  ") ;
+            scanf("%d" , &data) ;
+            printf("\n") ;
+            Double_hashing(data) ;
+            break;
+        case 5 :
+            Print_hash_table() ;
+            break;
+        default:
+            break;
+        }
+
     }
 }
