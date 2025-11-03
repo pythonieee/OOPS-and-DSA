@@ -12,6 +12,7 @@ void  Insert_at_end(int data);
 void Print_list(struct node* root);
 int get_lenght(struct node* root);
 void Insert_at_middle(int data , int where);
+void delete_node(struct node* root , int data) ;
 
 
 int main(int argc, char const *argv[])
@@ -92,5 +93,11 @@ void Insert_at_middle(int data , int where)
         node1 ->next = temp1 ;
         
     }
+
+}
+void delete_node(struct node* root , int data) 
+{
+    struct node* temp = root ;
+    struct node * prev ;
 
 }

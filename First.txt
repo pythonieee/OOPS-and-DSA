@@ -1,0 +1,12 @@
+Hello 
+how do you do ? 
+I hope you are having a great day!
+Dont care 
+about you 
+Just writing some random text
+to fill this file.
+Dont have a nice day!
+Hello 
+Hello 
+Hello 
+This is the first line added in c++ 

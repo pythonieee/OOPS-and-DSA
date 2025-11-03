@@ -11,10 +11,7 @@ void Linear_probing(int data) ;
 void Print_hash_table();
 void Quadratic_probing(int data) ;
 void Double_hashing(int data) ;
-int Hash_funcn_2(int data)
-{
-    return 7 - (data % 7) ;
-}
+int Hash_funcn_2(int data); 
 int main(int argc, char const *argv[])
 {
     Interface() ;
@@ -78,7 +75,7 @@ void Quadratic_probing(int element)
     {
         for (int i = 0 ; i<MAX ; i++)
         {
-            index = Hash_funcn(element + (i*i)) ;
+            index = Hash_funcn(Hash_funcn(element) + (i*i)) ;
             if (Hash_table[index] == -1)
             {
                 
@@ -182,4 +179,8 @@ void Interface()
         }
 
     }
+}
+int Hash_funcn_2(int data)
+{
+    return 7 - (data % 7) ;
 }
